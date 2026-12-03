@@ -1,0 +1,11 @@
+[package]
+name = "dev-server"
+description = "Serves the AIM commands over HTTP so the UI can run in a plain browser."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+aim-core.workspace = true
+serde_json.workspace = true
+tiny_http = "0.12.0"

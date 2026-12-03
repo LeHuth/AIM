@@ -1,0 +1,262 @@
+/* Same Linear-inspired light theme as boxoffice-viewer and mail-viewer: neutral chrome, hairline borders; colour is reserved for app icons and for problems. */
+:root {
+  --app-bg: #f5f5f6;
+  --panel: #ffffff;
+  --panel-border: #e6e6e9;
+  --band: #f4f4f5;
+  --hover: #eeeef0;
+  --selected: #e8e8eb;
+  --border: #e4e4e7;
+  --text-1: #1b1b1f;
+  --text-2: #6b6b76;
+  --text-3: #9d9da7;
+  --focus: #a8a8b3;
+  --good: #0f7b2c;
+  --bad: #c93c37;
+  --bad-band: #fbeceb;
+  --warn: #9a6400;
+  --warn-band: #fdf4e3;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius: 6px;
+
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-1);
+  background: var(--app-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+/* Pills: the tab and filter chips from Linear's view bar. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+.pill:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.pill.active {
+  background: var(--selected);
+  border-color: #dcdce0;
+  font-weight: 500;
+}
+
+.pill.danger {
+  color: var(--bad);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text-2);
+}
+
+.icon-button:hover {
+  background: var(--hover);
+  color: var(--text-1);
+}
+
+.card {
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 14px 16px 14px;
+  min-width: 0;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.card-header .spacer {
+  flex: 1;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--band);
+  gap: 2px;
+}
+
+.segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  padding: 2px 9px;
+  border-radius: 5px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.segmented button.active {
+  background: var(--panel);
+  color: var(--text-1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Forms: a label above each input, checkboxes with a hint underneath. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field-label {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.text-input {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  outline: none;
+}
+
+.text-input:focus {
+  border-color: var(--focus);
+}
+
+.check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 9px;
+  align-items: start;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.check input {
+  margin: 2px 0 0;
+}
+
+.check .hint {
+  grid-column: 2;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.hint.warn {
+  color: var(--warn);
+}
+
+.field-error {
+  color: var(--bad);
+  font-size: 12px;
+}
+
+.status-good {
+  color: var(--good);
+}
+
+.status-bad {
+  color: var(--bad);
+}
+
+.status-warn {
+  color: var(--warn);
+}
+
+.swap-enter-active,
+.swap-leave-active {
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.swap-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.swap-leave-to {
+  opacity: 0;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
